@@ -96,7 +96,7 @@
         <div>
           <span class="eyebrow">Comunicazione Aumentativa Alternativa</span>
           <h1>Le frasi diventano <span>immagini</span>.</h1>
-          <p class="lead">TeleCaa è un bot Telegram gratuito che trasforma una frase scritta in linguaggio naturale in una sequenza di pittogrammi ARASAAC, per rendere messaggi e attività più immediati da comprendere e condividere.</p>
+          <p class="lead">TeleCaa è un bot Telegram gratuito che trasforma una frase scritta in linguaggio naturale in una sequenza di pittogrammi ARASAAC, inviati uno dopo l’altro nella chat per rendere messaggi e attività più immediati da comprendere e condividere.</p>
           <div class="actions">
             <a class="button primary" href="https://t.me/TeleCaaBot">Apri @TeleCaaBot</a>
             <a class="button secondary" href="#come-funziona">Come funziona</a>
@@ -146,9 +146,32 @@
           <article class="step">
             <div class="number">3</div>
             <h3>Usa la sequenza</h3>
-            <p>Ricevi i pittogrammi in ordine e puoi mostrarli, inoltrarli o usarli come base per un’attività.</p>
+            <p>Ricevi i pittogrammi in ordine, uno per messaggio e con una breve pausa tra l’uno e l’altro. Se un concetto non viene trovato, TeleCaa può segnalarlo con un messaggio di testo.</p>
           </article>
         </div>
+      </section>
+
+      <section id="comandi">
+        <h2>Comandi utili</h2>
+        <p class="section-lead">Oltre alle frasi libere e alle foto con didascalia, TeleCaa riconosce alcuni comandi per gestire le immagini personalizzate.</p>
+        <div class="steps">
+          <article class="step">
+            <div class="number">▶</div>
+            <h3>/start</h3>
+            <p>Mostra il messaggio di benvenuto con le istruzioni principali e l’attribuzione ARASAAC.</p>
+          </article>
+          <article class="step">
+            <div class="number">≡</div>
+            <h3>/list · /show · /allshow</h3>
+            <p><strong>/list</strong> elenca nome file e descrizione; <strong>/show &lt;nomefile&gt;</strong> rimanda una singola immagine; <strong>/allshow</strong> le mostra tutte, con pulsante Delete sotto ciascuna.</p>
+          </article>
+          <article class="step">
+            <div class="number">×</div>
+            <h3>/delete &lt;nomefile&gt;</h3>
+            <p>Rimuove l’immagine personalizzata dall’elenco e dal riuso nelle frasi successive.</p>
+          </article>
+        </div>
+        <p class="section-lead" style="margin-top:24px">TeleCaa usa la lingua impostata nel profilo Telegram come riferimento e traduce i concetti verso il vocabolario italiano dei pittogrammi. Ricorda inoltre il contesto recente della conversazione, così può interpretare meglio messaggi collegati tra loro.</p>
       </section>
 
       <section id="per-chi">
@@ -173,7 +196,7 @@
 
       <section id="immagini-personalizzate">
         <h2>Anche le persone e i luoghi della tua vita</h2>
-        <p class="section-lead">Invia al bot una foto con una didascalia, ad esempio «Nonno Mario»: TeleCaa la conserva e la riusa quando quel nome compare in una frase successiva.</p>
+        <p class="section-lead">Invia al bot una foto con una didascalia, ad esempio «Nonno Mario»: TeleCaa la conserva, arricchisce la descrizione con sinonimi utili alla ricerca e la riusa con priorità rispetto ai pittogrammi standard quando quel concetto compare in una frase successiva. Ogni caricamento crea una nuova voce, senza sovrascrivere automaticamente le precedenti.</p>
         <div class="steps">
           <article class="step">
             <div class="number">+</div>
@@ -188,7 +211,7 @@
           <article class="step">
             <div class="number">×</div>
             <h3>Elimina quando vuoi</h3>
-            <p>Usa <strong>/delete &lt;nomefile&gt;</strong> per rimuovere un’immagine personalizzata salvata.</p>
+            <p>Usa <strong>/delete &lt;nomefile&gt;</strong> per rimuovere dall’elenco e dall’uso futuro un’immagine personalizzata salvata.</p>
           </article>
         </div>
         <p class="section-lead" style="margin-top:24px">TeleCaa è gratuito. Se ti è utile, puoi sostenere volontariamente ZeroState Studios tramite <a href="https://buymeacoffee.com/zerostatestudios">Buy Me a Coffee</a>.</p>
