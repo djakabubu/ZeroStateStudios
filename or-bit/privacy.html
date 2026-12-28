@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Informativa sulla privacy di OR-bit, client multi-modello che usa OpenRouter con la chiave API dell'utente.">
+  <title>OR-bit — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f7f8fc; --surface:#fff; --text:#172033; --muted:#5b6577; --accent:#5b4bdb; --border:#dfe3ee; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0b0d12; --surface:#121620; --text:#e6edf3; --muted:#a7b1c2; --accent:#9b8cff; --border:#293044; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
+    main { max-width:820px; margin:0 auto; padding:40px 20px 80px; }
+    header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:28px; }
+    h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+    h2 { font-size:1.2rem; margin:34px 0 10px; color:var(--accent); }
+    p, li { color:var(--muted); }
+    strong { color:var(--text); }
+    a { color:var(--accent); }
+    .meta, .languages { color:var(--muted); font-size:.95rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 20px; margin:16px 0; }
+    .card > :first-child { margin-top:0; }
+    .card > :last-child { margin-bottom:0; }
+    hr { border:0; border-top:1px solid var(--border); margin:56px 0; }
+    footer { border-top:1px solid var(--border); margin-top:48px; padding-top:18px; font-size:.92rem; }
+    code { overflow-wrap:anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="languages"><a href="#it">Italiano</a> · <a href="#en">English</a></p>
+
+  <section id="it" lang="it">
+    <header>
+      <h1>OR-bit — Informativa sulla privacy</h1>
+      <p class="meta"><strong>Ultimo aggiornamento:</strong> 28 dicembre 2026<br>
+      <strong>Titolare del trattamento:</strong> Lorenzo Moraldo — <a href="mailto:zerostatestudios@gmail.com">zerostatestudios@gmail.com</a></p>
+    </header>
+
+    <p>OR-bit è un client di chat multi-modello per web, PWA e Android. Usa <strong>OpenRouter</strong> come fornitore di inferenza tramite la chiave API personale dell'utente. OR-bit è un progetto indipendente e non è affiliato, approvato o sponsorizzato da OpenRouter, Inc.</p>
+
+    <div class="card">
+      <p><strong>In breve:</strong> per l'uso locale non serve un account OR-bit e OR-bit non gestisce un server proprio che raccolga le tue chat. Chat, allegati, impostazioni e chiave API restano normalmente sul dispositivo. Quando invii una richiesta, i contenuti necessari vengono trasmessi direttamente a OpenRouter e, tramite OpenRouter, al fornitore del modello scelto. La sincronizzazione Google/Firebase è facoltativa: se la attivi, i contenuti sincronizzati vengono cifrati sul dispositivo prima dell'invio a Cloud Firestore.</p>
+    </div>
+
+    <h2>1. Dati conservati sul dispositivo</h2>
+    <p>OR-bit salva localmente, tramite IndexedDB e localStorage del browser o della WebView Android:</p>
+    <ul>
+      <li>la <strong>chiave API OpenRouter</strong> inserita dall'utente;</li>
+      <li>chat, messaggi, risposte, eventuali testi di ragionamento restituiti dal modello, allegati e immagini generate;</li>
+      <li>impostazioni come lingua, tema, modelli preferiti, prompt di sistema, parametri di generazione e motore PDF;</li>
+      <li>la <strong>memoria globale</strong>, se abilitata, cioè note ricavate dalle conversazioni per personalizzare le risposte successive;</li>
+      <li>cache dell'elenco e delle capacità dei modelli;</li>
+      <li>se usi la sincronizzazione, l'identificativo Firebase dell'account proprietario dei dati locali, indici e hash di sincronizzazione e, solo se scegli di ricordare il dispositivo, una chiave crittografica non esportabile conservata localmente per un massimo di 90 giorni.</li>
+    </ul>
+    <p>La chiave API locale non viene inviata a server di OR-bit. Non è però protetta da una passphrase separata: chi ha accesso sbloccato al dispositivo, al browser o ai dati dell'app potrebbe potenzialmente recuperarla. Proteggi il dispositivo e revoca la chiave da OpenRouter se sospetti un accesso non autorizzato.</p>
+    <p>Se esporti le chat, OR-bit crea un file JSON in chiaro contenente chat, messaggi, allegati e immagini. Il file di esportazione non include la chiave API o le impostazioni, ma va conservato e condiviso con la stessa cautela dei contenuti che contiene.</p>
+
+    <h2>2. Dati inviati a OpenRouter e ai fornitori dei modelli</h2>
+    <p>Quando convalidi la chiave, carichi l'elenco dei modelli o invii una richiesta, il dispositivo comunica direttamente con <code>openrouter.ai</code>. A seconda della funzione usata possono essere trasmessi:</p>
+    <ul>
+      <li>la chiave API, nell'intestazione di autorizzazione della richiesta;</li>
+      <li>il modello scelto, i messaggi e il contesto della conversazione, il prompt di sistema e i parametri di generazione;</li>
+      <li>le parti pertinenti della memoria globale, se la memoria è abilitata per quella chat;</li>
+      <li>allegati e relativi nomi e contenuti, inclusi immagini, PDF e file di testo;</li>
+      <li>prompt e immagini di riferimento per la generazione o modifica di immagini;</li>
+      <li>richieste aggiuntive per titoli automatici, selezione o aggiornamento della memoria, se tali funzioni sono abilitate;</li>
+      <li>contenuti e termini di ricerca necessari quando attivi la ricerca web;</li>
+      <li>dati tecnici normalmente trasmessi con una richiesta Internet, come indirizzo IP, data e ora, browser o WebView e informazioni sul dispositivo.</li>
+    </ul>
+    <p>OpenRouter instrada la richiesta al fornitore del modello selezionato. Se usi l'analisi PDF, il documento può essere elaborato dal motore scelto nelle impostazioni, ad esempio <code>native</code>, <code>cloudflare-ai</code> o <code>mistral-ocr</code>. Se attivi la ricerca web, la richiesta può coinvolgere anche i servizi di ricerca utilizzati da OpenRouter.</p>
+    <p>Questi trattamenti sono soggetti ai <a href="https://openrouter.ai/terms" rel="noreferrer">Termini di servizio</a> e alla <a href="https://openrouter.ai/privacy" rel="noreferrer">Privacy Policy di OpenRouter</a>, oltre che alle condizioni e informative dei singoli fornitori. Non inserire nelle chat o negli allegati dati che non vuoi trasmettere a tali fornitori.</p>
+
+    <h2>3. Account Google e sincronizzazione Firebase facoltativa</h2>
+    <p>La sincronizzazione cloud è facoltativa. Se accedi con Google, <strong>Firebase Authentication</strong> gestisce l'account e può trattare identificativo utente, indirizzo email, nome e immagine del profilo Google, oltre a dati tecnici e di sicurezza dell'accesso, secondo la <a href="https://policies.google.com/privacy" rel="noreferrer">Privacy Policy di Google</a>.</p>
+    <p>Se sblocchi o crei il vault e avvii la sincronizzazione, OR-bit conserva in <strong>Cloud Firestore</strong> copie cifrate sul dispositivo di:</p>
+    <ul>
+      <li>chat, messaggi, allegati e immagini generate;</li>
+      <li>memoria globale e fino alle ultime cinque versioni del suo storico;</li>
+      <li>chiave API OpenRouter, soltanto se attivi esplicitamente la relativa opzione.</li>
+    </ul>
+    <p>La cifratura usa AES-256-GCM. La chiave dei dati è protetta da una passphrase scelta dall'utente, dalla quale viene derivata una chiave di protezione con PBKDF2-HMAC-SHA-256 e 310.000 iterazioni. Passphrase e chiave dei dati in chiaro non vengono inviate a Google. Se dimentichi la passphrase e non hai un dispositivo ricordato ancora valido, i dati cloud cifrati non sono recuperabili da OR-bit.</p>
+    <p>Alcuni metadati restano necessariamente leggibili da Firebase per far funzionare la sincronizzazione, ad esempio identificativo dell'account, identificativi casuali di chat e messaggi, tipo di record, numero e dimensione dei blocchi cifrati, tempi e frequenza delle operazioni e preferenza sulla sincronizzazione della chiave API. Google può inoltre trattare dati tecnici e registri secondo le proprie informative.</p>
+
+    <h2>4. Finalità e basi giuridiche</h2>
+    <ul>
+      <li><strong>Fornire le funzioni richieste</strong>, come chat, generazione di immagini, ricerca web, analisi dei file e sincronizzazione: esecuzione del servizio richiesto dall'utente.</li>
+      <li><strong>Sincronizzazione e conservazione della chiave API nel cloud</strong>: scelta facoltativa dell'utente, revocabile disattivando le relative opzioni o chiedendo l'eliminazione dell'account.</li>
+      <li><strong>Sicurezza, prevenzione degli abusi e manutenzione</strong>: legittimo interesse a proteggere account, dati e infrastruttura dei fornitori utilizzati.</li>
+      <li><strong>Adempimenti di legge</strong>, quando applicabili.</li>
+    </ul>
+
+    <h2>5. Pubblicità, analytics e vendita dei dati</h2>
+    <p>OR-bit non include pubblicità, tracker pubblicitari o strumenti di analytics propri e non vende dati personali. OpenRouter, Google e gli altri fornitori coinvolti possono trattare dati tecnici e contenuti secondo le rispettive informative e impostazioni dell'account dell'utente.</p>
+
+    <h2>6. Conservazione ed eliminazione</h2>
+    <ul>
+      <li><strong>Dati locali:</strong> restano sul dispositivo finché non elimini singole chat o messaggi, usi “Elimina tutti i dati” per le chat, rimuovi manualmente chiave API e memoria dalle impostazioni, cancelli i dati del sito/app oppure disinstalli l'app. La cancellazione delle chat non rimuove automaticamente chiave API, memoria e altre impostazioni.</li>
+      <li><strong>Dati sincronizzati:</strong> le eliminazioni di chat vengono propagate durante la sincronizzazione e possono lasciare un record tecnico di eliminazione. Disconnettersi o smettere di sincronizzare non elimina automaticamente account e dati già presenti su Firebase.</li>
+      <li><strong>Account e dati cloud:</strong> puoi richiederne l'eliminazione seguendo la <a href="delete-account.html">pagina dedicata</a>. La richiesta viene elaborata senza indebito ritardo e comunque entro 90 giorni dalla ricezione, previa verifica della titolarità.</li>
+      <li><strong>Dati presso terze parti:</strong> contenuti già trasmessi a OpenRouter, fornitori di modelli, servizi di ricerca o elaborazione file restano soggetti ai loro tempi e politiche di conservazione.</li>
+      <li>Eventuali copie temporanee in backup o registri tecnici dei fornitori possono persistere per il periodo necessario a sicurezza, manutenzione e obblighi di legge.</li>
+    </ul>
+
+    <h2>7. Trasferimenti internazionali</h2>
+    <p>OpenRouter, Google e i fornitori dei modelli o dei servizi accessori possono trattare i dati in Paesi diversi da quello dell'utente, anche fuori dallo Spazio economico europeo, secondo le garanzie e le informative applicabili a ciascun fornitore.</p>
+
+    <h2>8. Sicurezza</h2>
+    <p>Le comunicazioni con OpenRouter e Firebase avvengono tramite connessioni cifrate. I contenuti sincronizzati sono cifrati sul dispositivo prima dell'invio a Firestore. Nessun sistema è però completamente sicuro: usa una passphrase lunga e unica per il vault, proteggi dispositivo e account Google e tratta chiave API, passphrase ed esportazioni come credenziali e documenti riservati.</p>
+
+    <h2>9. Minori</h2>
+    <p>OR-bit non è progettata per i bambini e non raccoglie consapevolmente dati personali di minori. Se l'età dell'utente richiede il consenso o la supervisione di un genitore o tutore secondo la legge applicabile o i termini dei fornitori, l'app deve essere usata solo con tale consenso o supervisione.</p>
+
+    <h2>10. I tuoi diritti</h2>
+    <p>Nei limiti previsti dalla normativa applicabile puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione al trattamento, nonché revocare un consenso prestato. Poiché i contenuti locali restano sul tuo dispositivo e quelli sincronizzati sono cifrati con una chiave non disponibile a OR-bit, alcune richieste possono essere soddisfatte solo tramite le funzioni dell'app o con la tua collaborazione. Per esercitare i diritti o fare domande scrivi a <a href="mailto:zerostatestudios@gmail.com">zerostatestudios@gmail.com</a>. Puoi inoltre presentare reclamo all'autorità di protezione dei dati competente, in Italia il Garante per la protezione dei dati personali.</p>
+
+    <h2>11. Modifiche a questa informativa</h2>
+    <p>Eventuali modifiche saranno pubblicate a questo indirizzo con una nuova data di aggiornamento. Se una modifica incide in modo rilevante sulle funzioni facoltative di sincronizzazione, OR-bit potrà segnalarla nell'app o nella pagina del progetto.</p>
+
+    <footer>
+      <p>OR-bit è un progetto indipendente. “OpenRouter” è un marchio dei rispettivi titolari. L'uso dei modelli e dei servizi di terze parti è soggetto ai loro termini e informative.</p>
+    </footer>
+  </section>
+
+  <hr>
+
+  <section id="en" lang="en">
+    <header>
+      <h1>OR-bit — Privacy Policy</h1>
+      <p class="meta"><strong>Last updated:</strong> 28 December 2026<br>
+      <strong>Data controller:</strong> Lorenzo Moraldo — <a href="mailto:zerostatestudios@gmail.com">zerostatestudios@gmail.com</a></p>
+    </header>
+
+    <p>OR-bit is a multi-model chat client for the web, PWA and Android. It uses <strong>OpenRouter</strong> as an inference provider through the user's personal API key. OR-bit is an independent project and is not affiliated with, endorsed or sponsored by OpenRouter, Inc.</p>
+
+    <div class="card">
+      <p><strong>In short:</strong> local use does not require an OR-bit account, and OR-bit does not operate its own server collecting your chats. Chats, attachments, settings and your API key normally remain on your device. When you send a request, the necessary content is transmitted directly to OpenRouter and, through OpenRouter, to the selected model provider. Google/Firebase sync is optional: if you enable it, synced content is encrypted on your device before being sent to Cloud Firestore.</p>
+    </div>
+
+    <h2>1. Data stored on your device</h2>
+    <p>OR-bit stores the following locally through the browser or Android WebView's IndexedDB and localStorage:</p>
+    <ul>
+      <li>the <strong>OpenRouter API key</strong> you enter;</li>
+      <li>chats, messages, responses, any reasoning text returned by a model, attachments and generated images;</li>
+      <li>settings such as language, theme, favourite models, system prompts, generation parameters and PDF engine;</li>
+      <li>the <strong>global memory</strong>, if enabled, meaning notes derived from conversations to personalise later responses;</li>
+      <li>a cache of the model list and model capabilities;</li>
+      <li>if you use sync, the Firebase identifier of the account owning the local data, sync indexes and hashes and, only if you choose to remember the device, a non-exportable cryptographic key stored locally for up to 90 days.</li>
+    </ul>
+    <p>Your local API key is not sent to OR-bit servers. It is not protected by a separate passphrase, however: someone with unlocked access to your device, browser or app data could potentially recover it. Protect your device and revoke the key through OpenRouter if you suspect unauthorised access.</p>
+    <p>If you export chats, OR-bit creates a plaintext JSON file containing chats, messages, attachments and images. The export does not include your API key or settings, but should be stored and shared with the same care as the content it contains.</p>
+
+    <h2>2. Data sent to OpenRouter and model providers</h2>
+    <p>When you validate your key, load the model list or send a request, your device communicates directly with <code>openrouter.ai</code>. Depending on the feature used, this may include:</p>
+    <ul>
+      <li>your API key in the request authorisation header;</li>
+      <li>the selected model, messages and conversation context, system prompt and generation parameters;</li>
+      <li>relevant parts of global memory, if memory is enabled for that chat;</li>
+      <li>attachments and their names and contents, including images, PDFs and text files;</li>
+      <li>prompts and reference images for image generation or editing;</li>
+      <li>additional requests for automatic titles and memory selection or updates, if those features are enabled;</li>
+      <li>content and search terms needed when you enable web search;</li>
+      <li>technical data normally transmitted with an Internet request, such as IP address, date and time, browser or WebView and device information.</li>
+    </ul>
+    <p>OpenRouter routes the request to the selected model provider. If you use PDF analysis, the document may be processed by the engine selected in settings, such as <code>native</code>, <code>cloudflare-ai</code> or <code>mistral-ocr</code>. If you enable web search, the request may also involve search services used by OpenRouter.</p>
+    <p>This processing is subject to OpenRouter's <a href="https://openrouter.ai/terms" rel="noreferrer">Terms of Service</a> and <a href="https://openrouter.ai/privacy" rel="noreferrer">Privacy Policy</a>, as well as each provider's terms and notices. Do not enter chats or attachments containing data you do not want transmitted to those providers.</p>
+
+    <h2>3. Optional Google account and Firebase sync</h2>
+    <p>Cloud sync is optional. If you sign in with Google, <strong>Firebase Authentication</strong> manages the account and may process your user identifier, email address, Google profile name and picture, and technical and security sign-in data under <a href="https://policies.google.com/privacy" rel="noreferrer">Google's Privacy Policy</a>.</p>
+    <p>If you create or unlock the vault and start syncing, OR-bit stores device-encrypted copies in <strong>Cloud Firestore</strong> of:</p>
+    <ul>
+      <li>chats, messages, attachments and generated images;</li>
+      <li>global memory and up to the latest five versions of its history;</li>
+      <li>your OpenRouter API key, only if you explicitly enable that option.</li>
+    </ul>
+    <p>Encryption uses AES-256-GCM. The data key is protected by a passphrase you choose, from which a wrapping key is derived using PBKDF2-HMAC-SHA-256 with 310,000 iterations. Your passphrase and plaintext data key are not sent to Google. If you forget the passphrase and have no still-valid remembered device, OR-bit cannot recover the encrypted cloud data.</p>
+    <p>Some metadata must remain readable by Firebase for sync to work, such as the account identifier, random chat and message identifiers, record type, number and size of encrypted chunks, operation times and frequency, and your API-key sync preference. Google may also process technical data and logs under its own notices.</p>
+
+    <h2>4. Purposes and legal bases</h2>
+    <ul>
+      <li><strong>Providing requested features</strong>, such as chat, image generation, web search, file analysis and sync: performance of the service you request.</li>
+      <li><strong>Sync and cloud storage of the API key</strong>: your optional choice, which you can withdraw by disabling the relevant options or requesting account deletion.</li>
+      <li><strong>Security, abuse prevention and maintenance</strong>: legitimate interests in protecting accounts, data and the infrastructure of the providers used.</li>
+      <li><strong>Legal obligations</strong>, where applicable.</li>
+    </ul>
+
+    <h2>5. Advertising, analytics and sale of data</h2>
+    <p>OR-bit includes no advertising, advertising trackers or first-party analytics tools and does not sell personal data. OpenRouter, Google and other providers involved may process technical data and content under their own notices and your account settings with them.</p>
+
+    <h2>6. Retention and deletion</h2>
+    <ul>
+      <li><strong>Local data:</strong> remains on your device until you delete individual chats or messages, use “Delete all data” for chats, manually remove the API key and memory in settings, clear site/app data or uninstall the app. Deleting chats does not automatically remove the API key, memory or other settings.</li>
+      <li><strong>Synced data:</strong> chat deletions are propagated during sync and may leave a technical deletion record. Signing out or stopping sync does not automatically delete the account or data already stored in Firebase.</li>
+      <li><strong>Cloud account and data:</strong> you can request deletion through the <a href="delete-account.html">dedicated page</a>. Requests are processed without undue delay and no later than 90 days after receipt, after ownership verification.</li>
+      <li><strong>Third-party data:</strong> content already sent to OpenRouter, model providers, search services or file-processing services remains subject to their retention periods and policies.</li>
+      <li>Temporary provider backup or technical-log copies may persist for the period needed for security, maintenance and legal obligations.</li>
+    </ul>
+
+    <h2>7. International transfers</h2>
+    <p>OpenRouter, Google and model or ancillary-service providers may process data in countries other than yours, including outside the European Economic Area, under the safeguards and notices applicable to each provider.</p>
+
+    <h2>8. Security</h2>
+    <p>Communications with OpenRouter and Firebase use encrypted connections. Synced content is encrypted on your device before being sent to Firestore. No system is completely secure, however: use a long, unique vault passphrase, protect your device and Google account, and treat your API key, passphrase and exports as confidential credentials and documents.</p>
+
+    <h2>9. Children</h2>
+    <p>OR-bit is not designed for children and does not knowingly collect children's personal data. If your age requires parental or guardian consent or supervision under applicable law or provider terms, use the app only with that consent or supervision.</p>
+
+    <h2>10. Your rights</h2>
+    <p>Subject to applicable law, you may request access, rectification, erasure, restriction, portability and objection, and withdraw consent you have given. Because local content remains on your device and synced content is encrypted with a key unavailable to OR-bit, some requests can only be fulfilled through app features or with your cooperation. To exercise your rights or ask questions, email <a href="mailto:zerostatestudios@gmail.com">zerostatestudios@gmail.com</a>. You may also complain to your competent data-protection authority.</p>
+
+    <h2>11. Changes to this policy</h2>
+    <p>Changes will be published at this address with a new update date. If a change materially affects optional sync features, OR-bit may also flag it in the app or on the project page.</p>
+
+    <footer>
+      <p>OR-bit is an independent project. “OpenRouter” is a trademark of its respective owners. Use of third-party models and services is subject to their terms and notices.</p>
+    </footer>
+  </section>
+</main>
+</body>
+</html>
