@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Informativa sulla privacy di TeleCaa, bot Telegram che trasforma frasi in sequenze di pittogrammi ARASAAC per la CAA.">
+  <title>TeleCaa — Privacy Policy</title>
+  <style>
+    :root { color-scheme:light dark; --bg:#f5f9f8; --surface:#fff; --text:#102033; --muted:#5b6b7f; --accent:#006d77; --border:#dfe9e7; --warn:#fff4d6; --warn-text:#6b4e00; }
+    @media (prefers-color-scheme:dark) { :root { --bg:#0b1114; --surface:#121c20; --text:#e6f0f2; --muted:#a7b8bd; --accent:#63c7cf; --border:#29383d; --warn:#3a2d08; --warn-text:#ffe08a; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
+    main { max-width:820px; margin:0 auto; padding:40px 20px 80px; }
+    header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:28px; }
+    h1 { margin:0 0 8px; font-size:2rem; line-height:1.2; }
+    h2 { margin:34px 0 10px; color:var(--accent); font-size:1.2rem; }
+    p, li { color:var(--muted); }
+    strong { color:var(--text); }
+    a { color:var(--accent); }
+    .meta, .languages { color:var(--muted); font-size:.95rem; }
+    .card { margin:16px 0; padding:16px 20px; border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+    .todo { padding:14px 17px; border-radius:14px; background:var(--warn); color:var(--warn-text); font-weight:700; }
+    hr { margin:56px 0; border:0; border-top:1px solid var(--border); }
+    footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); font-size:.92rem; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="languages"><a href="#it">Italiano</a> · <a href="#en">English</a> · <a href="./">TeleCaa</a></p>
+
+  <section id="it" lang="it">
+    <header>
+      <h1>TeleCaa — Informativa sulla privacy</h1>
+      <p class="meta"><strong>Ultimo aggiornamento:</strong> 28 dicembre 2026<br>
+      <strong>Titolare del trattamento:</strong> Lorenzo Moraldo — <a href="mailto:zerostatestudios@gmail.com">zerostatestudios@gmail.com</a></p>
+    </header>
+
+    <p>TeleCaa è un bot Telegram gratuito, raggiungibile come <a href="https://t.me/TeleCaaBot">@TeleCaaBot</a>, che trasforma frasi in sequenze di pittogrammi per supportare la Comunicazione Aumentativa Alternativa (CAA). L’italiano è la lingua principale; altre lingue possono funzionare, con risultati variabili.</p>
+
+    <div class="card">
+      <p><strong>In breve:</strong> la frase che invii viene trasmessa a OpenRouter con instradamento Zero Data Retention (ZDR) per l’elaborazione linguistica. Le foto personalizzate che scegli di caricare con una didascalia vengono invece salvate a tempo indeterminato, così TeleCaa può riusarle quando le menzioni; puoi elencarle con <strong>/list</strong> ed eliminarle con <strong>/delete &lt;nomefile&gt;</strong>.</p>
+    </div>
+
+    <h2>1. Dati ricevuti tramite Telegram</h2>
+    <p>Quando interagisci con TeleCaa, Telegram rende disponibili al bot i dati necessari al funzionamento, che possono includere:</p>
+    <ul>
+      <li>identificativo numerico dell’account Telegram e della chat;</li>
+      <li>nome, cognome, username e lingua impostata, se presenti nel profilo;</li>
+      <li>frasi, comandi e didascalie inviati al bot;</li>
+      <li>foto personalizzate inviate volontariamente per il riuso futuro;</li>
+      <li>data, ora e altri metadati tecnici dei messaggi.</li>
+    </ul>
+    <p>TeleCaa accetta testo e immagini di riferimento; non è progettato per ricevere messaggi vocali, documenti o altri file. Telegram tratta i dati secondo la propria <a href="https://telegram.org/privacy" rel="noreferrer">Privacy Policy</a>. Le conversazioni con i bot non sono cifrate end-to-end come le chat segrete Telegram.</p>
+
+    <h2>2. Elaborazione della frase con OpenRouter</h2>
+    <p>Per comprendere la frase e preparare la sequenza, il testo viene inviato tramite API a <a href="https://openrouter.ai/privacy" rel="noreferrer">OpenRouter</a> e al fornitore del modello selezionato. La richiesta è configurata per usare endpoint con <strong>Zero Data Retention (ZDR)</strong>: secondo la definizione OpenRouter, tali endpoint non conservano in modo persistente prompt e risposte dopo l’elaborazione, salvo trattamenti transitori necessari a completare la richiesta ed eventuali eccezioni previste dalla legge o dalle politiche del fornitore.</p>
+    <p>Se la frase contiene il nome associato a un’immagine personalizzata, anche quel nome fa parte del testo inviato per l’elaborazione. Non inserire nelle frasi dati sanitari, documenti, password o altre informazioni personali non necessarie.</p>
+
+    <h2>3. Pittogrammi ARASAAC</h2>
+    <p>I pittogrammi standard provengono da ARASAAC. Autore: Sergio Palao. Origine: <a href="https://arasaac.org">ARASAAC</a>. Licenza: Creative Commons BY-NC-SA. Proprietà: Governo di Aragona (Spagna).</p>
+
+    <h2>4. Immagini personalizzate</h2>
+    <p>Puoi inviare una foto con una didascalia, ad esempio «Nonno Mario», per associarla a una persona, un luogo o un oggetto. TeleCaa salva l’immagine e la didascalia, collegandole al tuo account/chat Telegram, e le conserva <strong>a tempo indeterminato</strong> finché non le elimini o non ne chiedi la cancellazione.</p>
+    <ul>
+      <li>Usa <strong>/list</strong> per vedere le immagini personalizzate caricate.</li>
+      <li>Usa <strong>/delete &lt;nomefile&gt;</strong> per eliminare una singola immagine salvata.</li>
+      <li>Carica solo immagini che hai il diritto di usare e, se ritraggono altre persone — soprattutto minori — assicurati di avere il consenso necessario.</li>
+    </ul>
+    <p>Le immagini personalizzate sono usate per inserirle nelle sequenze richieste dall’utente che le ha caricate.</p>
+
+    <h2>5. Automazione e hosting</h2>
+    <p>TeleCaa è gestito tramite un workflow di automazione n8n installato su un server del titolare ospitato su Oracle Cloud nella regione di Milano, Italia. Le immagini personalizzate e le relative didascalie restano salvate sullo stesso server. Oracle fornisce l’infrastruttura cloud secondo le proprie condizioni e informative.</p>
+
+    <h2>6. Finalità e basi giuridiche</h2>
+    <ul>
+      <li>trasformare le frasi in sequenze di pittogrammi;</li>
+      <li>salvare e riusare le immagini personalizzate richieste dall’utente;</li>
+      <li>mantenere sicurezza, affidabilità e prevenzione degli abusi;</li>
+      <li>rispondere a richieste di assistenza o esercizio dei diritti;</li>
+      <li>adempiere a eventuali obblighi di legge.</li>
+    </ul>
+    <p>Le basi giuridiche sono, a seconda del caso, l’esecuzione del servizio richiesto, il legittimo interesse alla sicurezza e al funzionamento del bot e gli obblighi legali applicabili. Il caricamento di un’immagine personalizzata è facoltativo e finalizzato al suo riuso nelle sequenze future.</p>
+
+    <h2>7. Conservazione</h2>
+    <ul>
+      <li><strong>Frasi ed esecuzioni n8n:</strong> la frase viene trasmessa a OpenRouter con ZDR per l’elaborazione. Sul server, n8n salva le esecuzioni riuscite, fallite e manuali, che possono contenere frasi, didascalie, identificativi Telegram, metadati e dati di input/output dei nodi. Con la configurazione predefinita di pruning, le esecuzioni concluse vengono eliminate dopo 14 giorni oppure quando il totale supera 10.000 esecuzioni, a seconda di quale limite viene raggiunto prima.</li>
+      <li><strong>Immagini personalizzate e didascalie:</strong> conservate a tempo indeterminato finché l’utente non le elimina con /delete o ne chiede la cancellazione.</li>
+      <li><strong>Identificativi Telegram:</strong> utilizzati per associare le immagini personalizzate all’utente/chat, rispondere ai messaggi e presenti nelle esecuzioni n8n conservate come sopra.</li>
+      <li><strong>Backup:</strong> non è previsto un backup completo del server; vengono conservati solo script e materiali tecnici limitati. Le immagini personalizzate eliminate dal server non restano quindi in un backup completo del server.</li>
+    </ul>
+    <p>I messaggi e le foto restano inoltre nella cronologia Telegram dell’utente finché non vengono eliminati secondo le funzioni offerte da Telegram. Eliminare un messaggio dalla chat non equivale necessariamente a eliminare l’immagine personalizzata salvata da TeleCaa: usa /delete.</p>
+
+    <h2>8. Servizio gratuito e donazioni</h2>
+    <p>TeleCaa è gratuito. È possibile sostenere volontariamente il progetto tramite <a href="https://buymeacoffee.com/zerostatestudios">Buy Me a Coffee</a>; in quel caso dati e pagamenti sono trattati da Buy Me a Coffee e dai suoi fornitori di pagamento secondo le rispettive informative. TeleCaa non riceve i dati completi della carta di pagamento.</p>
+
+    <h2>9. Minori e dati sensibili</h2>
+    <p>TeleCaa può essere usato da caregiver, famiglie, insegnanti e professionisti a supporto di persone che usano la CAA, inclusi minori. Il bot non è uno strumento diagnostico o terapeutico e le sequenze vanno verificate nel contesto della persona. Evita di inviare diagnosi, informazioni sanitarie o altri dati sensibili non necessari.</p>
+
+    <h2>10. Sicurezza</h2>
+    <p>Le comunicazioni con Telegram e OpenRouter avvengono tramite connessioni cifrate. L’accesso al server che gestisce il bot e le immagini personalizzate è limitato al titolare, oltre al personale Oracle nei limiti necessari alla fornitura e sicurezza dell’infrastruttura cloud. Nessun sistema è completamente sicuro: non inviare credenziali o documenti riservati.</p>
+
+    <h2>11. I tuoi diritti</h2>
+    <p>Nei limiti previsti dalla normativa applicabile puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione al trattamento. Per le immagini personalizzate puoi usare direttamente /list e /delete. Per altre richieste scrivi a <a href="mailto:zerostatestudios@gmail.com">zerostatestudios@gmail.com</a>, indicando l’username Telegram e, se lo conosci, l’identificativo numerico dell’account. Non inviare password o codici di accesso. Puoi inoltre presentare reclamo all’autorità di protezione dei dati competente.</p>
+
+    <h2>12. Modifiche</h2>
+    <p>Eventuali modifiche saranno pubblicate a questo indirizzo con una nuova data di aggiornamento.</p>
+  </section>
+
+  <hr>
+
+  <section id="en" lang="en">
+    <header>
+      <h1>TeleCaa — Privacy Policy</h1>
+      <p class="meta"><strong>Last updated:</strong> 28 December 2026<br>
+      <strong>Data controller:</strong> Lorenzo Moraldo — <a href="mailto:zerostatestudios@gmail.com">zerostatestudios@gmail.com</a></p>
+    </header>
+
+    <p>TeleCaa is a free Telegram bot, available as <a href="https://t.me/TeleCaaBot">@TeleCaaBot</a>, that turns sentences into pictogram sequences supporting Augmentative and Alternative Communication (AAC). Italian is the primary language; other languages may work with variable results.</p>
+
+    <div class="card">
+      <p><strong>In short:</strong> your sentence is sent to OpenRouter using Zero Data Retention (ZDR) routing for language processing. Custom photos you choose to upload with a caption are stored indefinitely so TeleCaa can reuse them when mentioned; list them with <strong>/list</strong> and delete them with <strong>/delete &lt;filename&gt;</strong>.</p>
+    </div>
+
+    <h2>1. Data received through Telegram</h2>
+    <p>Telegram makes available the data needed for the bot to work, which may include numeric account and chat identifiers, profile name, username and language if present, sentences, commands and captions, custom photos voluntarily uploaded for future reuse, timestamps and technical metadata. TeleCaa accepts text and reference images; it is not designed for voice messages, documents or other files. Bot conversations are not end-to-end encrypted like Telegram secret chats.</p>
+
+    <h2>2. Sentence processing with OpenRouter</h2>
+    <p>The sentence is sent through an API to <a href="https://openrouter.ai/privacy" rel="noreferrer">OpenRouter</a> and the selected model provider. Requests are configured for <strong>Zero Data Retention (ZDR)</strong> endpoints: under OpenRouter’s definition, those endpoints do not persistently store prompts and responses after processing, except for transient processing needed to complete the request and any legally required or provider-policy exceptions.</p>
+    <p>If a sentence contains the name assigned to a custom image, that name is part of the text sent for processing. Do not include health data, documents, passwords or unnecessary personal information.</p>
+
+    <h2>3. ARASAAC pictograms</h2>
+    <p>Standard pictograms come from ARASAAC. Author: Sergio Palao. Origin: <a href="https://arasaac.org">ARASAAC</a>. Licence: Creative Commons BY-NC-SA. Owner: Government of Aragon (Spain).</p>
+
+    <h2>4. Custom images</h2>
+    <p>You may send a photo with a caption, for example “Grandpa Mario”, to associate it with a person, place or object. TeleCaa stores the image and caption linked to your Telegram account/chat <strong>indefinitely</strong>, until you delete it or request erasure. Use <strong>/list</strong> to view uploaded custom images and <strong>/delete &lt;filename&gt;</strong> to remove one. Upload only images you have the right to use and obtain any necessary consent from people pictured, especially children.</p>
+
+    <h2>5. Automation and hosting</h2>
+    <p>TeleCaa runs through an n8n automation workflow installed on the controller’s server hosted on Oracle Cloud in the Milan, Italy region. Custom images and captions remain stored on that same server. Oracle provides the cloud infrastructure under its own terms and policies.</p>
+
+    <h2>6. Purposes, legal bases and retention</h2>
+    <p>Data is processed to create pictogram sequences, store and reuse custom images at the user’s request, maintain security and reliability, prevent abuse, answer support or rights requests and comply with applicable law.</p>
+    <ul>
+      <li><strong>Sentences and n8n executions:</strong> sentences are sent to OpenRouter with ZDR for processing. On the server, n8n saves successful, failed and manual executions, which may contain sentences, captions, Telegram identifiers, metadata and node input/output data. Under the default pruning configuration, finished executions are deleted after 14 days or when the total exceeds 10,000 executions, whichever limit is reached first.</li>
+      <li><strong>Custom images and captions:</strong> kept indefinitely until deleted with /delete or erasure is requested.</li>
+      <li><strong>Telegram identifiers:</strong> used to link custom images to the user/chat, reply to messages and included in retained n8n executions as described above.</li>
+      <li><strong>Backups:</strong> there is no complete server backup; only scripts and limited technical materials are kept. Custom images deleted from the server therefore do not remain in a complete server backup.</li>
+    </ul>
+    <p>Deleting a Telegram message does not necessarily delete a custom image stored by TeleCaa: use /delete.</p>
+
+    <h2>7. Free service and donations</h2>
+    <p>TeleCaa is free. Voluntary support is available through <a href="https://buymeacoffee.com/zerostatestudios">Buy Me a Coffee</a>; donations and payment data are processed by Buy Me a Coffee and its payment providers under their own policies. TeleCaa does not receive full payment-card details.</p>
+
+    <h2>8. Children and sensitive data</h2>
+    <p>TeleCaa may be used by caregivers, families, teachers and professionals supporting AAC users, including children. It is not a diagnostic or therapeutic tool, and sequences should be checked in the person’s context. Avoid sending diagnoses, health information or other unnecessary sensitive data.</p>
+
+    <h2>9. Security and your rights</h2>
+    <p>Communications with Telegram and OpenRouter use encrypted connections. Subject to applicable law, you may request access, rectification, erasure, restriction, portability and objection. Use /list and /delete for custom images, or email <a href="mailto:zerostatestudios@gmail.com">zerostatestudios@gmail.com</a> with your Telegram username and, if known, numeric account identifier. Never send passwords or login codes.</p>
+
+    <h2>10. Changes</h2>
+    <p>Changes will be published at this address with a new update date.</p>
+  </section>
+
+  <footer>
+    <p>TeleCaa è un progetto ZeroState Studios. Telegram, OpenRouter, n8n e Buy Me a Coffee sono marchi dei rispettivi titolari; TeleCaa non è affiliato a tali servizi.</p>
+  </footer>
+</main>
+</body>
+</html>

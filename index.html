@@ -1,10 +1,224 @@
-<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZeroState Studios</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#123;background:#f7fbfb}h1{color:#004d4d}a{color:#e36235}</style></head>
-<body><h1>ZeroState Studios</h1><p>App indipendenti di Lorenzo Moraldo.</p>
-<h2>App</h2><ul>
-<li><strong>LiveGuide Walk</strong> — audioguida GPS gratuita. <a href="liveguide-walk/privacy.html">Privacy policy</a></li>
-<li><strong>OR-bit</strong> — chat multi-modello via OpenRouter con la tua chiave API. <a href="or-bit/privacy.html">Privacy policy</a> · <a href="or-bit/delete-account.html">Eliminazione account</a></li>
-</ul>
-<p>Contatti: <a href="mailto:zerostatestudios@gmail.com">zerostatestudios@gmail.com</a></p></body></html>
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ZeroState Studios: app indipendenti di Lorenzo Moraldo per esplorare luoghi, usare modelli AI e comunicare con immagini.">
+  <title>ZeroState Studios — App indipendenti</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink:#102033; --muted:#5b6b7f; --paper:#f6f8fb; --card:#fff;
+      --teal:#006d77; --teal-dark:#004d4d; --orange:#e36235;
+      --violet:#6d5dfc; --blue:#168aad; --line:#dfe7ef;
+      --shadow:0 18px 50px rgba(16,32,51,.12);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:var(--ink); background:
+        radial-gradient(circle at 8% 0%, rgba(0,109,119,.16), transparent 34rem),
+        radial-gradient(circle at 95% 12%, rgba(227,98,53,.15), transparent 30rem),
+        var(--paper);
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.6;
+    }
+    a { color:inherit; }
+    .shell { width:min(1120px,calc(100% - 40px)); margin:0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 0; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:850; letter-spacing:-.03em; text-decoration:none; font-size:1.18rem; }
+    .mark {
+      width:42px; height:42px; display:grid; place-items:center; border-radius:13px;
+      color:white; background:linear-gradient(135deg,var(--teal),var(--blue) 55%,var(--orange));
+      box-shadow:0 10px 24px rgba(0,109,119,.28); font-size:1.25rem;
+    }
+    nav { display:flex; gap:22px; color:var(--muted); font-weight:650; }
+    nav a { text-decoration:none; }
+    nav a:hover { color:var(--teal-dark); }
+    .hero { padding:64px 0 54px; max-width:850px; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border:1px solid rgba(0,109,119,.22);
+      border-radius:999px; background:rgba(255,255,255,.72); color:var(--teal-dark);
+      font-size:.88rem; font-weight:800; letter-spacing:.02em;
+    }
+    .eyebrow::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--orange); }
+    h1 { margin:22px 0 18px; font-size:clamp(2.7rem,7vw,5.4rem); line-height:.98; letter-spacing:-.065em; }
+    h1 .accent { color:var(--teal); }
+    h1 .warm { color:var(--orange); }
+    .lead { max-width:720px; margin:0; color:var(--muted); font-size:clamp(1.08rem,2vw,1.32rem); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .button {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px;
+      padding:12px 19px; border-radius:999px; border:1px solid transparent;
+      font-weight:800; text-decoration:none; transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .button:hover { transform:translateY(-2px); }
+    .button.primary { color:white; background:var(--teal-dark); box-shadow:0 12px 28px rgba(0,77,77,.25); }
+    .button.secondary { background:white; border-color:var(--line); }
+    section { padding:34px 0 72px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:24px; }
+    h2 { margin:0; font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:-.045em; }
+    .section-head p { max-width:430px; margin:0; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .card {
+      position:relative; overflow:hidden; display:flex; flex-direction:column; min-height:430px;
+      padding:28px; border:1px solid rgba(223,231,239,.9); border-radius:28px;
+      background:rgba(255,255,255,.92); box-shadow:var(--shadow);
+    }
+    .card::before { content:""; position:absolute; inset:0 0 auto; height:7px; background:var(--card-accent); }
+    .card.liveguide { --card-accent:linear-gradient(90deg,var(--teal),var(--orange)); }
+    .card.orbit { --card-accent:linear-gradient(90deg,var(--violet),var(--blue)); }
+    .card.telecaa { --card-accent:linear-gradient(90deg,var(--blue),#52b788); }
+    .icon {
+      width:58px; height:58px; display:grid; place-items:center; margin-bottom:22px;
+      border-radius:18px; color:white; background:var(--icon-bg);
+    }
+    .liveguide .icon { --icon-bg:linear-gradient(135deg,var(--teal),var(--orange)); }
+    .orbit .icon { --icon-bg:linear-gradient(135deg,var(--violet),var(--blue)); }
+    .telecaa .icon { --icon-bg:linear-gradient(135deg,var(--blue),#40916c); }
+    .icon svg { width:30px; height:30px; }
+    .status { align-self:flex-start; padding:5px 10px; border-radius:999px; background:#eef4f7; color:var(--muted); font-size:.78rem; font-weight:850; letter-spacing:.05em; text-transform:uppercase; }
+    .card h3 { margin:16px 0 8px; font-size:1.65rem; letter-spacing:-.035em; }
+    .card p { margin:0; color:var(--muted); }
+    .features { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:22px 0 28px; list-style:none; }
+    .features li { padding:6px 10px; border-radius:999px; background:#f1f5f8; color:#435468; font-size:.86rem; font-weight:700; }
+    .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; }
+    .links a { font-weight:850; text-decoration:none; }
+    .links .main-link { color:var(--teal-dark); }
+    .links .quiet-link { color:var(--muted); }
+    .principles {
+      display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:center;
+      padding:38px; border-radius:32px; color:white;
+      background:linear-gradient(135deg,#073b4c,#006d77 58%,#168aad);
+      box-shadow:var(--shadow);
+    }
+    .principles h2 { color:white; }
+    .principles p { color:rgba(255,255,255,.82); }
+    .principle-list { display:grid; gap:12px; margin:0; padding:0; list-style:none; }
+    .principle-list li { padding:15px 17px; border:1px solid rgba(255,255,255,.2); border-radius:17px; background:rgba(255,255,255,.09); }
+    footer { padding:34px 0 46px; border-top:1px solid var(--line); color:var(--muted); }
+    .footer-row { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+    footer a { font-weight:800; }
+    @media (max-width:900px) {
+      .grid { grid-template-columns:1fr; }
+      .card { min-height:auto; }
+      .principles { grid-template-columns:1fr; }
+      .section-head { display:block; }
+      .section-head p { margin-top:8px; }
+    }
+    @media (max-width:620px) {
+      .shell { width:min(100% - 28px,1120px); }
+      header { align-items:flex-start; }
+      nav { display:none; }
+      .hero { padding-top:38px; }
+      .principles { padding:28px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="./" aria-label="ZeroState Studios, home">
+        <span class="mark" aria-hidden="true">Z</span>
+        <span>ZeroState Studios</span>
+      </a>
+      <nav aria-label="Navigazione principale">
+        <a href="#app">App</a>
+        <a href="#principi">Principi</a>
+        <a href="mailto:zerostatestudios@gmail.com">Contatti</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <span class="eyebrow">Software indipendente, fatto in Italia</span>
+        <h1>Piccole app per <span class="accent">esplorare</span>, creare e <span class="warm">comunicare</span>.</h1>
+        <p class="lead">ZeroState Studios è il laboratorio di Lorenzo Moraldo: strumenti pratici, rispettosi della privacy e pensati per essere usati senza complicazioni.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#app">Scopri le app</a>
+          <a class="button secondary" href="mailto:zerostatestudios@gmail.com">Scrivi a ZeroState</a>
+        </div>
+      </div>
+
+      <section id="app" aria-labelledby="app-title">
+        <div class="section-head">
+          <h2 id="app-title">I progetti</h2>
+          <p>Tre modi diversi di usare la tecnologia: nel territorio, nelle conversazioni con i modelli AI e nella comunicazione aumentativa.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card liveguide">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            </div>
+            <span class="status">In arrivo su Google Play</span>
+            <h3>LiveGuide Walk</h3>
+            <p>Un’audioguida GPS gratuita che racconta i luoghi intorno a te mentre cammini, ovunque nel mondo e senza account.</p>
+            <ul class="features">
+              <li>GPS</li><li>Audio</li><li>4 lingue</li><li>Nessun account</li>
+            </ul>
+            <div class="links">
+              <a class="main-link" href="liveguide-walk/privacy.html">Privacy policy →</a>
+            </div>
+          </article>
+
+          <article class="card orbit">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M20.2 9.5c1.4 3.9-2.2 8.4-8 10.1-5.8 1.7-11.4-.1-12.8-4M3.8 14.5c-1.4-3.9 2.2-8.4 8-10.1 5.8-1.7 11.4.1 12.8 4"/></svg>
+            </div>
+            <span class="status">Disponibile</span>
+            <h3>OR-bit</h3>
+            <p>Chat multi-modello via OpenRouter con la tua chiave API: immagini, file, ricerca web, memoria e sincronizzazione cifrata facoltativa.</p>
+            <ul class="features">
+              <li>Modelli AI</li><li>BYOK</li><li>5 lingue</li><li>Sync cifrata</li>
+            </ul>
+            <div class="links">
+              <a class="main-link" href="https://play.google.com/store/apps/details?id=org.mywire.zerostate.openrouterchat.twa">Google Play →</a>
+              <a class="quiet-link" href="or-bit/privacy.html">Privacy</a>
+              <a class="quiet-link" href="or-bit/delete-account.html">Elimina account</a>
+            </div>
+          </article>
+
+          <article class="card telecaa">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="15" width="7" height="7" rx="2"/><path d="M17.5 15v7M14 18.5h7"/></svg>
+            </div>
+            <span class="status">Bot Telegram</span>
+            <h3>TeleCaa</h3>
+            <p>Trasforma una frase in una sequenza di pittogrammi ARASAAC per la Comunicazione Aumentativa Alternativa. Puoi anche salvare immagini personalizzate, come la foto di una persona cara.</p>
+            <ul class="features">
+              <li>CAA</li><li>ARASAAC</li><li>Immagini personalizzate</li><li>Gratuito</li>
+            </ul>
+            <div class="links">
+              <a class="main-link" href="telecaa/">Scopri TeleCaa →</a>
+              <a class="quiet-link" href="https://t.me/TeleCaaBot">Apri il bot</a>
+              <a class="quiet-link" href="telecaa/privacy.html">Privacy</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="principi" aria-labelledby="principi-title">
+        <div class="principles">
+          <div>
+            <h2 id="principi-title">Utili prima di tutto.</h2>
+            <p>Ogni progetto nasce da un bisogno concreto e cerca di restare semplice: poche impostazioni, costi trasparenti e dati trattati solo quando servono davvero.</p>
+          </div>
+          <ul class="principle-list">
+            <li><strong>Privacy concreta</strong><br>Niente pubblicità né tracciamento proprietario nelle app.</li>
+            <li><strong>Controllo all’utente</strong><br>Account e sincronizzazione solo quando aggiungono valore.</li>
+            <li><strong>Accessibilità</strong><br>Interfacce chiare e strumenti pensati per persone diverse.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-row">
+        <span>© 2026 ZeroState Studios · Lorenzo Moraldo</span>
+        <a href="mailto:zerostatestudios@gmail.com">zerostatestudios@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
