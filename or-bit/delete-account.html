@@ -18,6 +18,11 @@
     strong { color:var(--text); }
     a { color:var(--accent); }
     .meta, .languages { color:var(--muted); font-size:.95rem; }
+    .page-actions { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; }
+    .page-actions .languages { margin:0; }
+    .close-button { display:inline-flex; align-items:center; gap:7px; padding:9px 15px; border:1px solid var(--accent); border-radius:999px; background:var(--accent); color:#fff; font-weight:700; line-height:1; text-decoration:none; white-space:nowrap; }
+    .close-button:hover, .close-button:focus-visible { filter:brightness(1.08); }
+    @media (prefers-color-scheme: dark) { .close-button { color:#0b0d12; } }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 20px; margin:16px 0; }
     hr { border:0; border-top:1px solid var(--border); margin:56px 0; }
     footer { border-top:1px solid var(--border); margin-top:48px; padding-top:18px; font-size:.92rem; }
@@ -25,7 +30,10 @@
 </head>
 <body>
 <main>
-  <p class="languages"><a href="#it">Italiano</a> · <a href="#en">English</a></p>
+  <div class="page-actions">
+    <p class="languages"><a href="#it">Italiano</a> · <a href="#en">English</a></p>
+    <a class="close-button" href="https://openrouterchat.zerostate.mywire.org/" data-close-app aria-label="Chiudi e torna alla pagina principale di OR-bit / Close and return to the OR-bit home page"><span aria-hidden="true">×</span> Chiudi / Close</a>
+  </div>
 
   <section id="it" lang="it">
     <header>
@@ -95,5 +103,33 @@
     <p>OR-bit è un progetto indipendente e non è affiliato, approvato o sponsorizzato da OpenRouter, Inc.</p>
   </footer>
 </main>
+<script>
+  (() => {
+    const button = document.querySelector('[data-close-app]');
+    if (!button) return;
+    button.addEventListener('click', (event) => {
+      if (window.opener && !window.opener.closed) {
+        event.preventDefault();
+        window.close();
+        window.setTimeout(() => { window.location.href = button.href; }, 300);
+        return;
+      }
+      try {
+        const referrer = document.referrer ? new URL(document.referrer) : null;
+        const fromApp = referrer && (
+          referrer.hostname === 'openrouterchat.zerostate.mywire.org' ||
+          referrer.hostname === 'localhost' ||
+          referrer.hostname === window.location.hostname
+        );
+        if (fromApp && window.history.length > 1) {
+          event.preventDefault();
+          window.history.back();
+        }
+      } catch (_) {
+        // Se il referrer non è leggibile, il link porta alla pagina principale dell'app.
+      }
+    });
+  })();
+</script>
 </body>
 </html>
